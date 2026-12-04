@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>포도 젠더리빌 초대장 🍇 | 우리 아기의 성별을 맞춰보세요!</title>
+  <meta property="og:title" content="포도 젠더리빌 초대장 🍇" />
+  <meta property="og:description" content="9개의 카드를 눌러 빙고를 완성하고 포도의 성별을 확인해 주세요!" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #F5F1EA;
+      --card-bg: #FDFBF7;
+      --border-soft: #E9E2D6;
+      --text-main: #7A6248;
+      --text-sub: #9B856E;
+      --text-muted: #B6A490;
+      --tile-default: #F6F1E7;
+      --tile-border: #E5DDD0;
+      --boy-bg: #E3F0FB;
+      --boy-border: #A8CFF0;
+      --boy-text: #3B73A8;
+      --girl-bg: #FCE7EE;
+      --girl-border: #F2B5C8;
+      --girl-text: #B84C72;
+      --btn-bg: #E4DDD2;
+      --btn-text: #6E5943;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-outer);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      min-height: 620px;
+      background-color: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 28px;
+      box-shadow: 0 14px 36px rgba(122, 98, 72, 0.08);
+      padding: 40px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Decorative 4-point sparkles matching original image */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      line-height: 1;
+      animation: twinkle 3.2s infinite ease-in-out;
+    }
+    .sparkle.tl {
+      top: 32px;
+      left: 30px;
+      font-size: 20px;
+      color: #D2B88C;
+    }
+    .sparkle.tr {
+      top: 72px;
+      right: 34px;
+      font-size: 18px;
+      color: #C9AE82;
+      animation-delay: 0.9s;
+    }
+    .sparkle.bl {
+      bottom: 42px;
+      left: 38px;
+      font-size: 20px;
+      color: #D2B88C;
+      animation-delay: 1.7s;
+    }
+    .sparkle.br {
+      bottom: 70px;
+      right: 32px;
+      font-size: 18px;
+      color: #C9AE82;
+      animation-delay: 2.4s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .header-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .screen.hidden {
+      display: none;
+      opacity: 0;
+    }
+
+    /* Bingo Game Screen */
+    .game-title {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin: 14px 0 8px;
+      text-align: center;
+    }
+
+    .game-subtitle {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+      text-align: center;
+      margin: 0 0 22px;
+    }
+
+    .status-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease;
+    }
+    .status-pill.boy {
+      background-color: var(--boy-bg);
+      border-color: var(--boy-border);
+      color: var(--boy-text);
+    }
+    .status-pill.girl {
+      background-color: var(--girl-bg);
+      border-color: var(--girl-border);
+      color: var(--girl-text);
+    }
+
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 11px;
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .tile {
+      position: relative;
+      background-color: var(--tile-default);
+      border: 1.5px solid var(--tile-border);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      box-shadow: 0 3px 10px rgba(122, 98, 72, 0.05);
+    }
+
+    .tile:active:not(.revealed) {
+      transform: scale(0.93);
+    }
+
+    .tile .default-icon {
+      font-size: 20px;
+      color: #C7B59E;
+      transition: opacity 0.2s ease;
+    }
+
+    .tile.revealed {
+      cursor: default;
+      animation: popFlip 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .tile.boy {
+      background-color: var(--boy-bg);
+      border-color: var(--boy-border);
+      color: var(--boy-text);
+    }
+
+    .tile.girl {
+      background-color: var(--girl-bg);
+      border-color: var(--girl-border);
+      color: var(--girl-text);
+    }
+
+    .tile.bingo-win {
+      box-shadow: 0 0 0 3px rgba(242, 181, 200, 0.65), 0 8px 18px rgba(184, 76, 114, 0.2);
+      transform: scale(1.04);
+    }
+
+    .tile-emoji {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .tile-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    @keyframes popFlip {
+      0% { transform: scale(0.84) rotateY(75deg); }
+      60% { transform: scale(1.06) rotateY(-8deg); }
+      100% { transform: scale(1) rotateY(0deg); }
+    }
+
+    .hint-text {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      min-height: 20px;
+      text-align: center;
+    }
+
+    /* Reveal Screen (Matches user's reference image faithfully) */
+    .reveal-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: revealFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes revealFadeUp {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .crown-wrapper {
+      margin: 12px 0 24px;
+      filter: drop-shadow(0 10px 18px rgba(235, 165, 65, 0.22));
+      animation: floatCrown 3s ease-in-out infinite;
+    }
+
+    @keyframes floatCrown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .reveal-title {
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.48;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin: 0 0 22px;
+      word-break: keep-all;
+    }
+
+    .reveal-message {
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--text-sub);
+      margin: 0 0 34px;
+    }
+
+    .reset-btn {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 34px;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: #DAD1C3;
+    }
+
+    .reset-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="card">
+    <!-- Four corner sparkles matching the reference image -->
+    <span class="sparkle tl" aria-hidden="true">✧</span>
+    <span class="sparkle tr" aria-hidden="true">✦</span>
+    <span class="sparkle bl" aria-hidden="true">✧</span>
+    <span class="sparkle br" aria-hidden="true">✦</span>
+
+    <div class="header-tag">OUR PRECIOUS GIFT</div>
+
+    <!-- SCREEN 1: 3x3 Mystery Bingo -->
+    <section id="game-screen" class="screen">
+      <h1 class="game-title">포도의 성별을 맞춰주세요!</h1>
+      <p class="game-subtitle">
+        카드를 하나씩 눌러 <strong>같은 색 1줄(3칸)</strong>을<br>
+        먼저 완성하면 포도의 성별이 공개됩니다
+      </p>
+
+      <div class="status-bar">
+        <div class="status-pill boy">💙 왕자님 <span id="boy-count">0</span></div>
+        <div class="status-pill girl">🩷 공주님 <span id="girl-count">0</span></div>
+      </div>
+
+      <div id="bingo-grid" class="bingo-grid" role="grid" aria-label="젠더리빌 빙고판"></div>
+
+      <p id="hint-text" class="hint-text">원하는 칸을 톡! 눌러보세요 ✨</p>
+    </section>
+
+    <!-- SCREEN 2: Princess Reveal Card (Faithful to user's reference image) -->
+    <section id="reveal-screen" class="screen hidden">
+      <div class="reveal-wrap">
+        <div class="crown-wrapper" aria-hidden="true">
+          <!-- 3D-styled Jeweled Golden Crown SVG matching the reference illustration -->
+          <svg width="96" height="82" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crownGold" x1="20" y1="20" x2="100" y2="85" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFD466"/>
+                <stop offset="55%" stop-color="#FFA938"/>
+                <stop offset="100%" stop-color="#F28522"/>
+              </linearGradient>
+              <linearGradient id="crownBack" x1="60" y1="20" x2="60" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E58A28"/>
+                <stop offset="100%" stop-color="#C96B14"/>
+              </linearGradient>
+              <linearGradient id="bandGrad" x1="25" y1="74" x2="95" y2="86" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFBE4D"/>
+                <stop offset="50%" stop-color="#FF9A2E"/>
+                <stop offset="100%" stop-color="#E67719"/>
+              </linearGradient>
+              <radialGradient id="blueGem" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#7CC4FF"/>
+                <stop offset="55%" stop-color="#2E7CF6"/>
+                <stop offset="100%" stop-color="#174BB8"/>
+              </radialGradient>
+              <radialGradient id="pinkGem" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FF8AB3"/>
+                <stop offset="55%" stop-color="#F23873"/>
+                <stop offset="100%" stop-color="#B51749"/>
+              </radialGradient>
+              <radialGradient id="pearlGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFF4B8"/>
+                <stop offset="60%" stop-color="#F7C242"/>
+                <stop offset="100%" stop-color="#D48D17"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Back crown points -->
+            <path d="M36 68L42 34L60 54L78 34L84 68H36Z" fill="url(#crownBack)"/>
+
+            <!-- Main front crown body -->
+            <path d="M24 72L17 36L41 53L60 24L79 53L103 36L96 72C95 79 90 83 83 83H37C30 83 25 79 24 72Z" fill="url(#crownGold)"/>
+
+            <!-- Lower rim band -->
+            <rect x="25" y="71" width="70" height="11" rx="5.5" fill="url(#bandGrad)"/>
+
+            <!-- Top pearls -->
+            <circle cx="17" cy="33" r="5" fill="url(#pearlGrad)"/>
+            <circle cx="42" cy="31" r="4.2" fill="url(#pearlGrad)"/>
+            <circle cx="60" cy="21" r="5.8" fill="url(#pearlGrad)"/>
+            <circle cx="78" cy="31" r="4.2" fill="url(#pearlGrad)"/>
+            <circle cx="103" cy="33" r="5" fill="url(#pearlGrad)"/>
+
+            <!-- Jewels on crown -->
+            <circle cx="60" cy="63" r="7.5" fill="url(#blueGem)"/>
+            <circle cx="39" cy="64" r="5" fill="url(#pinkGem)"/>
+            <circle cx="81" cy="64" r="5" fill="url(#pinkGem)"/>
+          </svg>
+        </div>
+
+        <h2 class="reveal-title">
+          포도는<br>
+          사랑스러운 공주님이에요!
+        </h2>
+
+        <p class="reveal-message">
+          우리에게 와줘서 고마워, 포도야 ♡<br>
+          건강하게 만나자!
+        </p>
+
+        <button id="reset-btn" class="reset-btn" type="button">처음으로</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const WIN_LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+      [0, 3, 6], [1, 4, 7], [2, 5, 8], // cols
+      [0, 4, 8], [2, 4, 6]             // diagonals
+    ];
+
+    let boardOutcomes = []; // 'girl' or 'boy' for each index 0..8
+    let revealed = [];
+    let isLocked = false;
+
+    const gridEl = document.getElementById('bingo-grid');
+    const gameScreen = document.getElementById('game-screen');
+    const revealScreen = document.getElementById('reveal-screen');
+    const boyCountEl = document.getElementById('boy-count');
+    const girlCountEl = document.getElementById('girl-count');
+    const hintTextEl = document.getElementById('hint-text');
+    const resetBtn = document.getElementById('reset-btn');
+
+    function hasBoyLine(outcomes) {
+      return WIN_LINES.some(line => line.every(idx => outcomes[idx] === 'boy'));
+    }
+
+    // Generates a random 3x3 board where:
+    // - At least one random line is all 'girl' (pink)
+    // - No line is all 'boy' (blue), ensuring suspenseful play that always resolves to girl bingo
+    function generateRandomBoard() {
+      while (true) {
+        const winningLine = WIN_LINES[Math.floor(Math.random() * WIN_LINES.length)];
+        const outcomes = Array(9).fill(null);
+
+        winningLine.forEach(idx => {
+          outcomes[idx] = 'girl';
+        });
+
+        // Remaining 6 cells: assign 4 boys and 2 girls randomly for maximum tension
+        const remainingIndices = [];
+        for (let i = 0; i < 9; i++) {
+          if (!outcomes[i]) remainingIndices.push(i);
+        }
+
+        // Shuffle remaining indices
+        for (let i = remainingIndices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [remainingIndices[i], remainingIndices[j]] = [remainingIndices[j], remainingIndices[i]];
+        }
+
+        remainingIndices.forEach((cellIdx, order) => {
+          outcomes[cellIdx] = order < 4 ? 'boy' : 'girl';
+        });
+
+        if (!hasBoyLine(outcomes)) {
+          return outcomes;
+        }
+      }
+    }
+
+    function updateCounters() {
+      let boys = 0;
+      let girls = 0;
+      revealed.forEach((isRev, idx) => {
+        if (isRev) {
+          if (boardOutcomes[idx] === 'boy') boys++;
+          else girls++;
+        }
+      });
+      boyCountEl.textContent = boys;
+      girlCountEl.textContent = girls;
+    }
+
+    function checkGirlBingo() {
+      for (const line of WIN_LINES) {
+        if (line.every(idx => revealed[idx] && boardOutcomes[idx] === 'girl')) {
+          return line;
+        }
+      }
+      return null;
+    }
+
+    function initGame() {
+      boardOutcomes = generateRandomBoard();
+      revealed = Array(9).fill(false);
+      isLocked = false;
+      boyCountEl.textContent = '0';
+      girlCountEl.textContent = '0';
+      hintTextEl.textContent = '원하는 칸을 톡! 눌러보세요 ✨';
+
+      gridEl.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'tile';
+        tile.setAttribute('aria-label', `${i + 1}번 빙고 카드`);
+        tile.innerHTML = `<span class="default-icon">✦</span>`;
+        tile.addEventListener('click', () => handleTileClick(i, tile));
+        gridEl.appendChild(tile);
+      }
+
+      revealScreen.classList.add('hidden');
+      gameScreen.classList.remove('hidden');
+    }
+
+    function handleTileClick(index, tileEl) {
+      if (isLocked || revealed[index]) return;
+
+      revealed[index] = true;
+      const outcome = boardOutcomes[index];
+      tileEl.classList.add('revealed', outcome);
+
+      if (outcome === 'boy') {
+        tileEl.innerHTML = `
+          <span class="tile-emoji">💙</span>
+          <span class="tile-label">왕자님?</span>
+        `;
+        hintTextEl.textContent = '오! 파란색이 나왔어요... 과연?! 💙';
+      } else {
+        tileEl.innerHTML = `
+          <span class="tile-emoji">🩷</span>
+          <span class="tile-label">공주님!</span>
+        `;
+        hintTextEl.textContent = '핑크빛 기운이 다가오고 있어요! 🩷';
+      }
+
+      if (navigator.vibrate) {
+        navigator.vibrate(25);
+      }
+
+      updateCounters();
+
+      const winningLine = checkGirlBingo();
+      if (winningLine) {
+        isLocked = true;
+        hintTextEl.textContent = '🎉 빙고 완성! 포도의 성별은...';
+
+        const allTiles = gridEl.querySelectorAll('.tile');
+        winningLine.forEach(idx => {
+          allTiles[idx].classList.add('bingo-win');
+        });
+
+        if (navigator.vibrate) {
+          navigator.vibrate([50, 40, 90]);
+        }
+
+        setTimeout(() => {
+          gameScreen.classList.add('hidden');
+          revealScreen.classList.remove('hidden');
+          launchConfetti();
+        }, 950);
+      }
+    }
+
+    resetBtn.addEventListener('click', () => {
+      initGame();
+    });
+
+    // Soft Pink & Gold Confetti Animation
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#F7A8C4', '#FFD27D', '#FCE1EB', '#E8C589', '#F48FB1'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        r: 4 + Math.random() * 5,
+        d: Math.random() * 75,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5,
+        tiltAngle: 0,
+        tiltAngleInc: 0.04 + Math.random() * 0.06,
+        speedY: 2.2 + Math.random() * 2.5
+      }));
+
+      let frame = 0;
+      const maxFrames = 170;
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frame++;
+
+        particles.forEach(p => {
+          p.tiltAngle += p.tiltAngleInc;
+          p.y += p.speedY;
+          p.x += Math.sin(frame * 0.03 + p.d) * 1.1;
+          p.tilt = Math.sin(p.tiltAngle) * 8;
+
+          ctx.beginPath();
+          ctx.lineWidth = p.r;
+          ctx.strokeStyle = p.color;
+          ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+          ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+          ctx.stroke();
+        });
+
+        if (frame < maxFrames) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
